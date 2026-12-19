@@ -486,6 +486,7 @@ let state = {
   openTips: {}
 };
 
+var TAP_HINT = {"mn":"👇 Дарж дэлгэрэнгүй шалгана уу","ko":"👇 항목을 눌러서 확인하세요","en":"👇 Tap each tab to check","vi":"👇 Chạm từng mục để xem","ru":"👇 Нажмите на раздел, чтобы проверить","my":"👇 အသေးစိတ် ကြည့်ရန် နှိပ်ပါ","bn":"👇 দেখতে প্রতিটি ট্যাবে ট্যাপ করুন","uz":"👇 Tekshirish uchun boʻlimga bosing","ur":"👇 دیکھنے کے لیے ہر ٹیب پر ٹیپ کریں","th":"👇 แตะแต่ละหัวข้อเพื่อตรวจสอบ","km":"👇 ចុចលើផ្នែកនីមួយៗដើម្បីពិនិត្យ","tl":"👇 Pindutin ang bawat tab para tingnan"};
 function render() {
   const d = DATA[state.lang];
   document.title = d.title;
@@ -498,6 +499,7 @@ function render() {
   app.innerHTML = `
     <div class="topbar">
       <a class="fb-badge" href="https://www.facebook.com/MonKoreaLaw" target="_blank" rel="noopener">${d.badge}</a>
+      <div class="lang-hint">Tap a flag to change language 👇</div>
       <div class="lang-switch">
         ${Object.keys(DATA).map(code => `
           <button class="lang-btn ${state.lang === code ? "active" : ""}" onclick="setLang('${code}')">${DATA[code].flag} ${DATA[code].langName}</button>
@@ -510,6 +512,7 @@ function render() {
       <p>${d.subtitle}</p>
     </header>
 
+    <div class="tap-hint">${TAP_HINT[state.lang] || TAP_HINT.en}</div>
     <nav class="tabs">
       ${d.tabs.map(t => `
         <button class="tab-btn ${state.tab === t.id ? "active" : ""}" onclick="setTab('${t.id}')">${t.label}</button>
